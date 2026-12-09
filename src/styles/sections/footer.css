@@ -32,7 +32,7 @@
   font-weight: var(--fw-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--c-sage);
+  color: var(--c-sage-ink);
 }
 
 .footer__news-title {

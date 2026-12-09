@@ -13,7 +13,7 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "../core/motion.js";
  * Returns a promise that resolves while the curtain is opening, so the hero
  * intro overlaps the reveal.
  */
-export function runLoader({ lenis } = {}) {
+export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
   const root = document.querySelector("[data-loader]");
   if (!root) return Promise.resolve();
 
@@ -74,7 +74,7 @@ export function runLoader({ lenis } = {}) {
   /* ---------- Reduced motion: short, calm fade ---------- */
   if (prefersReducedMotion()) {
     gsap.set(glyphs, { fillOpacity: 1, strokeOpacity: 0 });
-    return assetsReady.then(
+    return Promise.all([assetsReady, ready]).then(
       () =>
         new Promise((resolve) => {
           ScrollTrigger.refresh();
@@ -102,12 +102,13 @@ export function runLoader({ lenis } = {}) {
 
   // Let the first heavy frames (module eval, style, first paint) pass on a
   // still screen; then start drawing so the stroke animation never stutters.
-  nextFrame()
+  // `ready` = below-the-fold sections finished setting up (in short tasks).
+  Promise.all([nextFrame(), ready])
     .then(() => wait(180))
     .then(() => draw.play());
 
   /* ---------- 2 · Exit once both are ready ---------- */
-  return Promise.all([assetsReady, drawDone])
+  return Promise.all([assetsReady, drawDone, ready])
     .then(() => {
       // While still covered: unveil the hero (first raster of its layers) and
       // run layout measurement, then let a few still frames absorb that work

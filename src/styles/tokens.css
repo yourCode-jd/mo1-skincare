@@ -8,6 +8,7 @@
   /* ---- Colour · brand ---------------------------------------------------- */
   --c-sage: #8cad82;          /* primary accent — "100% Organic", top bar, CTAs */
   --c-sage-deep: #6f9165;     /* derived: hover/pressed state of sage */
+  --c-sage-ink: #4f6e48;      /* sage for small text — 4.5:1+ on light surfaces */
   --c-sand: #e4e0d5;          /* button dot, testimonial panel */
   --c-taupe: #b7a497;         /* volume pills, social icons */
   --c-bark: #433932;          /* button label + arrow */
@@ -16,8 +17,8 @@
   --c-ink: #222222;           /* headings */
   --c-text: #444444;          /* body copy */
   --c-muted: #666666;         /* secondary copy */
-  --c-subtle: #888888;        /* meta (author/date) */
-  --c-faint: #999999;         /* copyright, inactive counters */
+  --c-subtle: #676767;        /* meta (author/date) — was #888, darkened for AA */
+  --c-faint: #707070;         /* copyright, inactive counters — was #999, darkened for AA */
   --c-line: #d9d9d9;          /* section divider */
   --c-line-soft: #eeeeee;
   --c-field: #dedede;         /* input border */

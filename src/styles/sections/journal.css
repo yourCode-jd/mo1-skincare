@@ -8,7 +8,7 @@
 .journal {
   position: relative;
   padding-block: var(--sp-section);
-  background: linear-gradient(180deg, var(--c-sand) 0%, var(--c-canvas) 38%);
+  background: linear-gradient(180deg, var(--c-sand) 0%, var(--c-canvas) 38%, #fff 100%); /* ends white → footer */
   overflow: clip;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .journal__label span {
-  color: var(--c-sage);
+  color: var(--c-sage-ink);
 }
 
 .journal__title-main {

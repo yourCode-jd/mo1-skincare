@@ -80,3 +80,17 @@ Each layer of transforms has its own element, so the pointer, scroll and idle an
 The page also handles these cases:
 - **Reduced motion**: no pin, no Lenis, static composition.
 - **Performance**: transform/opacity only, idle tweens pause off-screen, the hero image is preloaded with high fetch priority, and fonts are self-hosted.
+
+## Quality pass (Lighthouse, production build)
+
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Desktop | 100 | 96 | 100 | 100 |
+| Mobile (throttled) | 94 | 96 | 100 | 100 |
+
+- **Start-up:** the header and hero set up immediately. The sections below the fold set up one per task (`src/main.js`), and the loader waits for all of them before it draws. Mobile Total Blocking Time went from 240 ms to 70–160 ms.
+- **Veil:** an inline `<head>` script and style hide the hero until the loader opens, so it never flashes before the CSS loads. A 10s failsafe removes the veil if the loader never runs.
+- **Images:** `srcset` variants (`*-480/360/560.webp`) for the story and blog images. Product images are lazy-loaded. The original PNG/JPG files in `public/assets` aren't used by the page and can be moved out of `public/` before deploying.
+- **Accessibility:** split text keeps a visually-hidden copy instead of `aria-label` on `<p>`. `--c-faint` and `--c-subtle` were darkened to meet AA. `--c-sage-ink` is used for small accent text. Button names now include their visible text.
+- **Known and accepted:** words not yet revealed by the scroll animation are dim on purpose and fail Lighthouse's contrast check. Screen readers get the full sentence from the hidden copy.
+- **SEO:** `robots.txt`, a robots meta tag, Open Graph and Twitter tags. These need the production domain: `<link rel="canonical">`, `og:url`, `og:image` (absolute URLs), `sitemap.xml` and Organization JSON-LD.

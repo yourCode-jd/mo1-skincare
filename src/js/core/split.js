@@ -1,13 +1,19 @@
 /**
  * Minimal word splitter (no GSAP SplitText dependency).
- * Keeps the original string on aria-label so screen readers read it whole.
+ * The visible words are aria-hidden; a visually-hidden copy of the whole
+ * sentence keeps it readable for screen readers (aria-label is not allowed
+ * on plain <p> elements).
  */
 export function splitWords(el) {
   if (!el || el.dataset.split) return [...el.querySelectorAll(".word")];
 
   const text = el.textContent.trim().replace(/\s+/g, " ");
-  el.setAttribute("aria-label", text);
   el.textContent = "";
+
+  const sr = document.createElement("span");
+  sr.className = "visually-hidden";
+  sr.textContent = text;
+  el.appendChild(sr);
 
   const words = text.split(" ").map((w, i, arr) => {
     const span = document.createElement("span");

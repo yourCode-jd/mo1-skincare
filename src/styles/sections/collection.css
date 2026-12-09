@@ -35,6 +35,15 @@
 .collection__bg--2 { background: radial-gradient(90% 80% at 58% 55%, #fbf7f0 0%, #efe4d3 100%); } /* warm gold */
 .collection__bg--3 { background: radial-gradient(90% 80% at 58% 55%, #f7f9f9 0%, #e5ebeb 100%); } /* cool mineral */
 
+/* bottom edge fades into the testimonials' top colour, so the hand-off has no seam */
+.collection__bgs::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(180deg, rgb(233 229 220 / 0) 0%, #e9e5dc 100%);
+}
+
 /* ---- Giant outlined product name (stacked in one grid cell) -------------- */
 
 .collection__giants {
@@ -88,7 +97,7 @@
 }
 
 .collection__label span {
-  color: var(--c-sage);
+  color: var(--c-sage-ink);
 }
 
 .collection__title {

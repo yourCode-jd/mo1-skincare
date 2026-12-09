@@ -9,11 +9,22 @@
       content="MO1 — performance-driven, nutritional skincare that delivers your healthiest glow. Eco-friendly, organic, vegan and cruelty-free."
     />
     <meta name="theme-color" content="#f6f6f6" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MO1" />
+    <meta property="og:title" content="MO1 — 100% Organic Skincare Products" />
+    <meta property="og:description" content="Performance-driven, nutritional skincare that delivers your healthiest glow. Eco-friendly, organic, vegan and cruelty-free." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/assets/brand/logo.svg" />
     <link rel="preload" as="image" href="/assets/hero/product-cluster.webp" type="image/webp" fetchpriority="high" />
-    <script>document.documentElement.classList.add("js");</script>
-    <script type="module" crossorigin src="/assets/index-DrQqqvaF.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Bbnek9_Y.css">
+    <!-- Veil the hero before any CSS/JS arrives; the loader lifts it. Failsafe after 10s. -->
+    <style>html.is-veiled .hero,html.is-veiled .site-header{opacity:0}</style>
+    <script>
+      document.documentElement.classList.add("js", "is-veiled");
+      setTimeout(function () { document.documentElement.classList.remove("is-veiled"); }, 10000);
+    </script>
+    <script type="module" crossorigin src="/assets/index-BaN9AmDS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CAP12sd7.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -101,7 +112,7 @@
                   <div class="hero__floor-shape in in--floor"></div>
                 </div>
                 <div class="hero__layer hero__layer--product" data-layer="product" data-z="0">
-                  <div class="in in--rise"><img src="/assets/hero/product-cluster.webp" width="672" height="687" alt="" fetchpriority="high" decoding="async" /></div>
+                  <div class="in in--rise"><img src="/assets/hero/product-cluster.webp" width="672" height="687" alt="MO1 skincare collection" fetchpriority="high" decoding="async" /></div>
                 </div>
                 <div class="hero__layer hero__layer--aloe" data-layer="aloe" data-z="120">
                   <div class="in in--depth" style="--d: 0.65s; --r: 14deg"><div class="hero__float"><img src="/assets/hero/aloe.webp" width="492" height="333" alt="" decoding="async" /></div></div>
@@ -157,7 +168,7 @@
             </h2>
             <ol class="impact__list" role="list" data-impact-list>
               <li class="impact__item is-active" data-impact-item>
-                <button class="impact__item-btn" type="button" data-impact-goto="0" aria-label="Show Eco-Friendly">
+                <button class="impact__item-btn" type="button" data-impact-goto="0">
                   <span class="impact__item-num">01</span>
                   <span class="impact__item-label">Eco-Friendly</span>
                   <img class="impact__item-icon" src="/assets/impact/eco-friendly.svg" width="54" height="46" alt="" loading="lazy" />
@@ -166,7 +177,7 @@
                 <i class="impact__item-bar"></i>
               </li>
               <li class="impact__item" data-impact-item>
-                <button class="impact__item-btn" type="button" data-impact-goto="1" aria-label="Show Organic">
+                <button class="impact__item-btn" type="button" data-impact-goto="1">
                   <span class="impact__item-num">02</span>
                   <span class="impact__item-label">Organic</span>
                   <img class="impact__item-icon" src="/assets/impact/organic.svg" width="52" height="50" alt="" loading="lazy" />
@@ -175,7 +186,7 @@
                 <i class="impact__item-bar"></i>
               </li>
               <li class="impact__item" data-impact-item>
-                <button class="impact__item-btn" type="button" data-impact-goto="2" aria-label="Show Vegan">
+                <button class="impact__item-btn" type="button" data-impact-goto="2">
                   <span class="impact__item-num">03</span>
                   <span class="impact__item-label">Vegan</span>
                   <img class="impact__item-icon" src="/assets/impact/vegan.svg" width="54" height="46" alt="" loading="lazy" />
@@ -184,7 +195,7 @@
                 <i class="impact__item-bar"></i>
               </li>
               <li class="impact__item" data-impact-item>
-                <button class="impact__item-btn" type="button" data-impact-goto="3" aria-label="Show Cruelty Free">
+                <button class="impact__item-btn" type="button" data-impact-goto="3">
                   <span class="impact__item-num">04</span>
                   <span class="impact__item-label">Cruelty Free</span>
                   <img class="impact__item-icon" src="/assets/impact/cruelty-free.svg" width="50" height="50" alt="" loading="lazy" />
@@ -252,7 +263,7 @@
             <figure class="story__frame story__frame--model" data-story-frame="model">
               <div class="story__mask">
                 <div class="story__reveal" data-story-reveal>
-                  <img src="/assets/story/model.webp" width="1000" height="1415" alt="" loading="lazy" decoding="async" data-story-img />
+                  <img src="/assets/story/model.webp" srcset="/assets/story/model-480.webp 480w, /assets/story/model.webp 1000w" sizes="(max-width: 900px) 52vw, 30vw" width="1000" height="1415" alt="" loading="lazy" decoding="async" data-story-img />
                 </div>
               </div>
             </figure>
@@ -260,7 +271,7 @@
             <figure class="story__frame story__frame--bottles" data-story-frame="bottles">
               <div class="story__mask">
                 <div class="story__reveal" data-story-reveal>
-                  <img src="/assets/story/dropper-bottles.webp" width="725" height="1024" alt="" loading="lazy" decoding="async" data-story-img />
+                  <img src="/assets/story/dropper-bottles.webp" srcset="/assets/story/dropper-bottles-360.webp 360w, /assets/story/dropper-bottles.webp 725w" sizes="(max-width: 900px) 34vw, 21vw" width="725" height="1024" alt="" loading="lazy" decoding="async" data-story-img />
                 </div>
               </div>
             </figure>
@@ -377,28 +388,28 @@
               <div class="collection__item" data-col-item style="--h: 0.94">
                 <div class="collection__rise" data-col-rise>
                   <div class="collection__float" style="--fd: 0.0s">
-                    <img src="/assets/products/purifica.webp" width="76" height="634" alt="" decoding="async" />
+                    <img src="/assets/products/purifica.webp" width="76" height="634" alt="MO1 Purifica" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
               <div class="collection__item" data-col-item style="--h: 0.68">
                 <div class="collection__rise" data-col-rise>
                   <div class="collection__float" style="--fd: 0.6s">
-                    <img src="/assets/products/nutriente.webp" width="210" height="335" alt="" decoding="async" />
+                    <img src="/assets/products/nutriente.webp" width="210" height="335" alt="MO1 Nutriente" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
               <div class="collection__item" data-col-item style="--h: 0.58">
                 <div class="collection__rise" data-col-rise>
                   <div class="collection__float" style="--fd: 1.2s">
-                    <img src="/assets/products/luce-dorata.webp" width="144" height="211" alt="" decoding="async" />
+                    <img src="/assets/products/luce-dorata.webp" width="144" height="211" alt="MO1 Luce Dorata" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
               <div class="collection__item" data-col-item style="--h: 0.94">
                 <div class="collection__rise" data-col-rise>
                   <div class="collection__float" style="--fd: 1.7999999999999998s">
-                    <img src="/assets/products/vita-fresca.webp" width="132" height="567" alt="" decoding="async" />
+                    <img src="/assets/products/vita-fresca.webp" width="132" height="567" alt="MO1 Vita Fresca" loading="lazy" decoding="async" />
                   </div>
                 </div>
               </div>
@@ -407,25 +418,29 @@
 
           <ol class="collection__rail" role="list" data-col-rail>
             <li>
-              <button class="collection__thumb is-active" type="button" data-col-goto="0" aria-label="Show Purifica">
+              <button class="collection__thumb is-active" type="button" data-col-goto="0">
+                <span class="visually-hidden">Show Purifica</span>
                 <span class="collection__thumb-img"><img src="/assets/products/purifica.webp" width="76" height="634" alt="" loading="lazy" /></span>
                 <span class="collection__thumb-num">01</span>
               </button>
             </li>
             <li>
-              <button class="collection__thumb" type="button" data-col-goto="1" aria-label="Show Nutriente">
+              <button class="collection__thumb" type="button" data-col-goto="1">
+                <span class="visually-hidden">Show Nutriente</span>
                 <span class="collection__thumb-img"><img src="/assets/products/nutriente.webp" width="210" height="335" alt="" loading="lazy" /></span>
                 <span class="collection__thumb-num">02</span>
               </button>
             </li>
             <li>
-              <button class="collection__thumb" type="button" data-col-goto="2" aria-label="Show Luce Dorata">
+              <button class="collection__thumb" type="button" data-col-goto="2">
+                <span class="visually-hidden">Show Luce Dorata</span>
                 <span class="collection__thumb-img"><img src="/assets/products/luce-dorata.webp" width="144" height="211" alt="" loading="lazy" /></span>
                 <span class="collection__thumb-num">03</span>
               </button>
             </li>
             <li>
-              <button class="collection__thumb" type="button" data-col-goto="3" aria-label="Show Vita Fresca">
+              <button class="collection__thumb" type="button" data-col-goto="3">
+                <span class="visually-hidden">Show Vita Fresca</span>
                 <span class="collection__thumb-img"><img src="/assets/products/vita-fresca.webp" width="132" height="567" alt="" loading="lazy" /></span>
                 <span class="collection__thumb-num">04</span>
               </button>
@@ -491,7 +506,7 @@
               <article class="journal__card">
                 <a class="journal__link" href="#" data-j-card>
                   <div class="journal__media">
-                    <img src="/assets/blog/inner-glow.webp" width="960" height="435" alt="" loading="lazy" decoding="async" />
+                    <img src="/assets/blog/inner-glow.webp" srcset="/assets/blog/inner-glow-560.webp 560w, /assets/blog/inner-glow.webp 960w" sizes="(max-width: 900px) 90vw, 30vw" width="960" height="435" alt="" loading="lazy" decoding="async" />
                   </div>
                   <div class="journal__body">
                     <p class="journal__meta">
@@ -507,7 +522,7 @@
               <article class="journal__card">
                 <a class="journal__link" href="#" data-j-card>
                   <div class="journal__media">
-                    <img src="/assets/blog/dark-circles.webp" width="960" height="621" alt="" loading="lazy" decoding="async" />
+                    <img src="/assets/blog/dark-circles.webp" srcset="/assets/blog/dark-circles-560.webp 560w, /assets/blog/dark-circles.webp 960w" sizes="(max-width: 900px) 90vw, 30vw" width="960" height="621" alt="" loading="lazy" decoding="async" />
                   </div>
                   <div class="journal__body">
                     <p class="journal__meta">
@@ -523,7 +538,7 @@
               <article class="journal__card">
                 <a class="journal__link" href="#" data-j-card>
                   <div class="journal__media">
-                    <img src="/assets/blog/healthier-skin.webp" width="960" height="638" alt="" loading="lazy" decoding="async" />
+                    <img src="/assets/blog/healthier-skin.webp" srcset="/assets/blog/healthier-skin-560.webp 560w, /assets/blog/healthier-skin.webp 960w" sizes="(max-width: 900px) 90vw, 30vw" width="960" height="638" alt="" loading="lazy" decoding="async" />
                   </div>
                   <div class="journal__body">
                     <p class="journal__meta">

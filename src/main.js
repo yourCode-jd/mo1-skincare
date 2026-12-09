@@ -16,16 +16,27 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 const lenis = initSmoothScroll();
 
-// The loader resolves as its curtain opens; the hero intro waits on it.
-const loaderDone = runLoader({ lenis });
+// Below the fold: set up one section per task, so no single long task blocks
+// the loader's first paint. The loader starts drawing once these are done,
+// and measures layout (ScrollTrigger.refresh) before it opens.
+const yieldTask = () => new Promise((r) => setTimeout(r, 0));
+const sectionsReady = (async () => {
+  for (const init of [
+    () => initImpact({ lenis }),
+    () => initStory(),
+    () => initCollection({ lenis }),
+    () => initVoices(),
+    () => initJournal(),
+    () => initFooter({ lenis }),
+  ]) {
+    await yieldTask();
+    init();
+  }
+})();
 
+// The loader resolves as its curtain opens; the hero intro waits on it.
+const loaderDone = runLoader({ lenis, ready: sectionsReady });
+
+// Above the fold: set up now (pins are created in page order — hero first).
 initHeader({ lenis });
 initHero({ loaderDone });
-initImpact({ lenis });
-initStory();
-initCollection({ lenis });
-initVoices();
-// Next sections register here once approved, in page order:
-initJournal();
-initFooter({ lenis });
-

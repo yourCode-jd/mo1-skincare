@@ -150,11 +150,11 @@
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
   letter-spacing: 0.08em;
-  color: var(--c-faint);
+  color: var(--c-muted);
 }
 
 .story__label span {
-  color: var(--c-sage);
+  color: var(--c-sage-ink);
 }
 
 .story__title {
