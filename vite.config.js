@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -6,5 +7,12 @@ export default defineConfig({
     target: "es2020",
     cssMinify: true,
     assetsInlineLimit: 2048,
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        // standalone 3D product story — shares tokens/core only
+        vitaFresca: resolve(import.meta.dirname, "vita-fresca/index.html"),
+      },
+    },
   },
 });
