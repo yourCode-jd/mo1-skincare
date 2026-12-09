@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Loader — MO1 monogram draws itself, fills, then a two-layer curtain
+   (canvas over sage) wipes upward to reveal the hero.
+   ========================================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  pointer-events: all;
+}
+
+html:not(.js) .loader {
+  display: none;
+}
+
+.loader__curtain,
+.loader__panel {
+  position: absolute;
+  inset: 0;
+  /* exit animates transform only → compositor, no full-screen repaints */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.loader__curtain {
+  background: var(--c-sage);
+}
+
+.loader__panel {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(80% 70% at 50% 45%, #fbfbfa 0%, var(--c-canvas) 60%, #efefed 100%);
+}
+
+.loader__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+}
+
+.loader__logo {
+  width: clamp(150px, 120px + 9vw, 260px);
+  height: auto;
+  overflow: hidden;
+  /* room for the stroke so it isn't clipped at the edges */
+  padding: 1px;
+}
+
+.loader__glyph {
+  fill: var(--c-ink);
+  fill-opacity: 0;
+  stroke: var(--c-ink);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.loader__tag {
+  overflow: hidden;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  /* optical centring: letter-spacing adds trailing space */
+  padding-left: 0.42em;
+}
+
+.loader__tag span {
+  display: block;
+}
+
+.loader__tag em {
+  font-style: normal;
+  color: var(--c-sage);
+}
+
+/* Bottom rail: counter + progress line */
+.loader__rail {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.loader__line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+
+.loader__line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-ink);
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.loader__count {
+  min-width: 3.5ch;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink);
+  text-align: right;
+}
+
+.loader__label {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-faint);
+}
+
+/* Scroll is locked in JS (input blocking), NOT with overflow:hidden —
+   toggling overflow adds/removes the scrollbar and shifts the whole page. */
+
+/* Hidden under the opaque loader → the GPU doesn't composite the 3D stage
+   while the monogram draws. Unveiled on a still frame just before the exit. */
+html.is-veiled .hero,
+html.is-veiled .site-header {
+  opacity: 0;
+}

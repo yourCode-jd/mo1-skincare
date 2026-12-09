@@ -1,0 +1,35 @@
+/* Solid sage CTA — Figma "View All Blog Posts" / "Subscribe Now".
+   Hover: a darker sage fill sweeps in from the left. */
+
+.btn-solid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding-inline: 30px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-sage);
+  color: #fff;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.btn-solid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-sage-deep);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn-solid:hover::before,
+.btn-solid:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}

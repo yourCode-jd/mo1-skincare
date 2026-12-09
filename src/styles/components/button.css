@@ -1,0 +1,47 @@
+/* Brand CTA — Figma "btn": sand dot (50px) + bark label + arrow.
+   Interaction: the dot expands into a full pill on hover. */
+
+.btn-dot {
+  --dot: 50px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: var(--dot);
+  padding-inline: calc(var(--dot) * 0.48) calc(var(--dot) * 0.4);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+  font-weight: var(--fw-semibold);
+  color: var(--c-bark);
+  isolation: isolate;
+}
+
+.btn-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--dot);
+  border-radius: var(--radius-pill);
+  background: var(--c-sand);
+  z-index: -1;
+  transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.btn-dot__arrow {
+  width: 18px;
+  height: 12px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn-dot:hover::before,
+.btn-dot:focus-visible::before {
+  width: 100%;
+}
+
+.btn-dot:hover .btn-dot__arrow,
+.btn-dot:focus-visible .btn-dot__arrow {
+  transform: translateX(4px);
+}
+
+.btn-dot:active::before {
+  background: #d8d3c5;
+}

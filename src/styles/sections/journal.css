@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Section 06 — "Blog Posts"
+   The three posts start stacked like a hand of cards and fan out into a row
+   as the section scrolls in (scrubbed, not pinned). Hover: lift, image zoom,
+   underline sweep, and a "Read" cursor bubble.
+   ========================================================================== */
+
+.journal {
+  position: relative;
+  padding-block: var(--sp-section);
+  background: linear-gradient(180deg, var(--c-sand) 0%, var(--c-canvas) 38%);
+  overflow: clip;
+}
+
+.journal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-6);
+  margin-bottom: clamp(2.5rem, 1rem + 4vw, 5rem);
+}
+
+.journal__label {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: var(--c-faint);
+}
+
+.journal__label span {
+  color: var(--c-sage);
+}
+
+.journal__title-main {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--c-ink);
+}
+
+/* ---- Deck ------------------------------------------------------------------ */
+
+.journal__deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 0.5rem + 1.6vw, 2rem);
+  list-style: none;
+  padding: 0;
+  perspective: 1600px;
+}
+
+.journal__slot {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* centre card sits on top while stacked */
+.journal__slot:nth-child(2) {
+  z-index: 2;
+}
+
+.journal__card {
+  height: 100%;
+}
+
+.journal__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 30px 60px -40px rgb(67 57 50 / 0.35);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.journal__media {
+  aspect-ratio: 408 / 320; /* Figma card image ratio */
+  overflow: hidden;
+}
+
+.journal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+
+.journal__body {
+  flex: 1;
+  padding: clamp(1.25rem, 0.9rem + 1vw, 2rem) clamp(1.25rem, 0.9rem + 1vw, 2.2rem) clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
+}
+
+.journal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  color: var(--c-subtle);
+}
+
+.journal__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.journal__meta img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.journal__title {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  color: var(--c-ink);
+}
+
+/* underline sweep on hover */
+.journal__title span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur-slow) var(--ease-out);
+}
+
+/* ---- Hover ----------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .journal__link:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 50px 80px -40px rgb(67 57 50 / 0.45);
+  }
+
+  .journal__link:hover .journal__media img {
+    transform: scale(1.06);
+  }
+
+  .journal__link:hover .journal__title span {
+    background-size: 100% 1px;
+  }
+
+  .journal__deck.has-cursor .journal__link {
+    cursor: none;
+  }
+}
+
+/* ---- Cursor bubble --------------------------------------------------------- */
+
+.journal__cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-header);
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-sage);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3);
+  will-change: transform, opacity;
+}
+
+/* ---- Mobile ---------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .journal__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .journal__deck {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+  }
+
+  .journal__cursor {
+    display: none;
+  }
+}

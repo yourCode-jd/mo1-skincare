@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Section 01 — Hero "The Origin"
+   A pinned 3D stage: the MO1 collection floats among its botanicals.
+   Scroll pulls the camera through the ingredients toward the product.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: clip;
+  background:
+    radial-gradient(120% 90% at 70% 55%, #fbfbfa 0%, var(--c-canvas) 55%, #efefed 100%);
+}
+
+/* ---- Background: halo + watermark --------------------------------------- */
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__watermark {
+  position: absolute;
+  /* sized so only the "mo" reads; the "1" sits just off-canvas */
+  --wm-w: 125vw;
+  left: 54%;
+  top: 54%;
+  width: var(--wm-w);
+  will-change: transform, opacity;
+  /* margins (not translate) so GSAP transforms never clobber the centring */
+  margin-left: calc(var(--wm-w) / -2);
+  margin-top: calc(var(--wm-w) * -0.19);
+}
+
+/* Opacity lives on the img so JS can modulate the wrapper (0.6 → 1). */
+.hero__watermark img {
+  width: 100%;
+  height: auto;
+  opacity: 0.045;
+}
+
+/* ---- Copy --------------------------------------------------------------- */
+
+.hero__copy {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-stage) + 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--header-h) + var(--topbar-h));
+  pointer-events: none;
+}
+
+.hero__copy > * {
+  max-width: min(46%, 640px);
+  pointer-events: auto;
+}
+
+.hero__eyebrow {
+  font-family: var(--ff-script);
+  font-weight: 400;
+  font-size: var(--fs-script);
+  line-height: 1;
+  color: var(--c-ink);
+  margin-bottom: var(--sp-3);
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+}
+
+.hero__title {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-ink);
+}
+
+.hero__title-accent {
+  color: var(--c-sage);
+}
+
+.hero__lead {
+  margin-top: var(--sp-5);
+  max-width: 30ch;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+.hero__cta {
+  margin-top: var(--sp-7);
+}
+
+/* ---- 3D stage ----------------------------------------------------------- */
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-stage);
+  perspective: var(--perspective);
+  perspective-origin: 62% 45%;
+  pointer-events: none;
+}
+
+.hero__tilt,
+.hero__scene,
+.hero__layer {
+  transform-style: preserve-3d;
+}
+
+.hero__tilt {
+  position: absolute;
+  inset: 0;
+}
+
+/* Scene box = product cluster footprint (672 × 687 source) */
+.hero__scene {
+  --scene-w: clamp(320px, 34vw, 640px);
+  position: absolute;
+  width: var(--scene-w);
+  aspect-ratio: 672 / 687;
+  left: 70%;
+  top: calc(50% + var(--header-h) / 3);
+  margin-left: calc(var(--scene-w) / -2);
+  margin-top: calc(var(--scene-w) * 687 / 672 / -2);
+}
+
+.hero__layer {
+  position: absolute;
+  will-change: transform;
+}
+
+.hero__layer img {
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero__float {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Halo (Figma Ellipse 1) */
+.hero__layer--halo {
+  width: 118%;
+  left: -9%;
+  top: -12%;
+}
+
+/* Soft floor shadow grounding the products */
+.hero__layer--floor {
+  left: 8%;
+  right: 4%;
+  bottom: -2%;
+  height: 12%;
+}
+
+.hero__floor-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* soft edge comes from the gradient itself — no runtime blur filter */
+  background: radial-gradient(closest-side, rgb(67 57 50 / 0.2), rgb(67 57 50 / 0.08) 55%, transparent);
+}
+
+.hero__layer--product {
+  inset: 0;
+}
+
+/* Foreground botanicals */
+.hero__layer--mint {
+  width: 34%;
+  left: -20%;
+  bottom: 2%;
+}
+
+.hero__layer--olives {
+  width: 24%;
+  left: 50%;
+  bottom: -9%;
+}
+
+.hero__layer--aloe {
+  width: 54%;
+  right: -32%;
+  bottom: -5%;
+}
+
+/* Background botanicals (depth cues, defocused) */
+.hero__layer--mint-back {
+  width: 20%;
+  right: -14%;
+  top: 2%;
+}
+
+.hero__layer--mint-back img {
+  /* pre-blurred + pre-rotated asset (mint-soft.webp) */
+  opacity: 0.85;
+}
+
+.hero__layer--olives-back {
+  width: 13%;
+  left: -12%;
+  top: 12%;
+}
+
+.hero__layer--olives-back img {
+  /* pre-blurred + pre-rotated asset (olives-soft.webp) */
+  opacity: 0.8;
+}
+
+/* ---- Hand-off line (bridges to section 02) ------------------------------ */
+
+.hero__handoff {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2rem, 7vh, 5rem);
+  z-index: calc(var(--z-stage) + 2);
+  translate: -50% 0;
+  width: min(100% - 2 * var(--gutter), 34ch);
+  text-align: center;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  color: var(--c-ink);
+  pointer-events: none;
+}
+
+.hero__handoff .word {
+  display: inline-block;
+}
+
+/* ---- Meta: chapter counter + scroll cue --------------------------------- */
+
+.hero__meta {
+  position: absolute;
+  inset: auto 0 clamp(1.25rem, 4vh, 2.5rem);
+  z-index: calc(var(--z-stage) + 1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.hero__counter {
+  font-weight: var(--fw-medium);
+  color: var(--c-ink);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+}
+
+.hero__counter strong {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+}
+
+.hero__counter span {
+  color: var(--c-faint);
+}
+
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-sage);
+  transform: translateY(-100%);
+  animation: scroll-cue 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* ---- Tablet / mobile ---------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero__copy {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + var(--topbar-h) + clamp(1.5rem, 5svh, 3rem));
+  }
+
+  .hero__copy > * {
+    max-width: 100%;
+  }
+
+  .hero__lead {
+    margin-top: var(--sp-4);
+  }
+
+  .hero__cta {
+    margin-top: var(--sp-5);
+  }
+
+  .hero__stage {
+    perspective-origin: 50% 60%;
+  }
+
+  .hero__scene {
+    --scene-w: min(72vw, 46svh, 420px);
+    left: 50%;
+    top: auto;
+    bottom: calc(clamp(1.25rem, 4vh, 2.5rem) + 56px);
+    margin-top: 0;
+  }
+
+  .hero__layer--aloe {
+    right: -22%;
+  }
+
+  .hero__layer--mint {
+    left: -14%;
+  }
+
+  .hero__handoff {
+    bottom: auto;
+    top: calc(var(--header-h) + clamp(2rem, 8svh, 4rem));
+  }
+
+  .hero__scroll-label {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 720px) {
+  .hero__lead {
+    display: none;
+  }
+}
+
+.js .hero__handoff .word {
+  opacity: 0;
+}

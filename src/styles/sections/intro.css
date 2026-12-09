@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Page-load intro — pure CSS keyframes on `.in` wrappers.
+
+   Why CSS and not GSAP here:
+   - transform/opacity keyframes run on the compositor thread → stay smooth
+     even while JS is busy right after the loader.
+   - `.in` wrappers are touched by NOTHING else. GSAP's scroll story animates
+     the outer elements, so a ScrollTrigger refresh can never snap these
+     to a visible state and make the hero "load twice".
+
+   Mechanism: every `.in` animation is declared up-front but PAUSED, which
+   (with fill-mode: both) holds it on its first keyframe = hidden start pose.
+   `html.is-intro` (added when the loader curtain opens) sets them running.
+   Per-element delay comes from `--d`.
+   ========================================================================== */
+
+.in {
+  --d: 0s;
+  --dur: 1.4s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* soft start, long settle */
+  animation-duration: var(--dur);
+  animation-timing-function: var(--ease);
+  animation-delay: var(--d);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+html.is-intro .in {
+  animation-play-state: running;
+}
+
+/* ---- Variants ------------------------------------------------------------ */
+
+/* Header strips drop in */
+.in--drop {
+  animation-name: in-drop;
+  --dur: 1.3s;
+}
+
+@keyframes in-drop {
+  from { transform: translate3d(0, -100%, 0); }
+  to { transform: none; }
+}
+
+/* Collection turns in on its vertical axis (no opacity: keeps 3D intact) */
+.hero__turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 70% 55%;
+}
+
+.in--turn {
+  animation-name: in-turn;
+  --dur: 2.6s;
+  --d: 0.1s;
+}
+
+@keyframes in-turn {
+  from { transform: rotateY(-24deg); }
+  to { transform: none; }
+}
+
+/* Product rises */
+.in--rise {
+  animation-name: in-rise;
+  --dur: 2s;
+  --d: 0.15s;
+}
+
+@keyframes in-rise {
+  from { opacity: 0; transform: translate3d(0, 110px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Botanicals arrive from deep Z */
+.in--depth {
+  transform-style: preserve-3d;
+  animation-name: in-depth;
+  --dur: 2.2s;
+  --r: 0deg;
+}
+
+@keyframes in-depth {
+  from { opacity: 0; transform: translate3d(0, 0, -700px) rotate(var(--r)); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+/* Halo blooms */
+.in--bloom {
+  animation-name: in-bloom;
+  --dur: 2.2s;
+  --ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+@keyframes in-bloom {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Watermark settles */
+.in--bloom-soft {
+  animation-name: in-bloom-soft;
+  --dur: 2.6s;
+  --ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+}
+
+@keyframes in-bloom-soft {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Floor shadow spreads */
+.in--floor {
+  animation-name: in-floor;
+  --dur: 1.8s;
+  --d: 0.4s;
+}
+
+@keyframes in-floor {
+  from { opacity: 0; transform: scaleX(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Script eyebrow writes on (left → right) */
+.in--wipe {
+  display: inline-block;
+  padding-inline: 0.1em 0.3em; /* room for swashes */
+  margin-inline: -0.1em -0.3em;
+  animation-name: in-wipe;
+  --dur: 1.6s;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes in-wipe {
+  from { clip-path: inset(-30% 100% -30% 0); }
+  to { clip-path: inset(-30% 0 -30% 0); }
+}
+
+/* Headline lines slide up inside their masks */
+.in--line {
+  display: block;
+  animation-name: in-line;
+  --dur: 1.3s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes in-line {
+  from { transform: translate3d(0, 110%, 0); }
+  to { transform: none; }
+}
+
+/* Supporting copy fades up */
+.in--fade {
+  display: block;
+  animation-name: in-fade;
+  --dur: 1.2s;
+}
+
+.hero__counter.in--fade,
+.hero__scroll.in--fade {
+  display: flex;
+}
+
+.hero__counter.in--fade {
+  display: block;
+}
+
+@keyframes in-fade {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Mobile: scene sits centred lower --------------------------------- */
+@media (max-width: 900px) {
+  .hero__turn {
+    transform-origin: 50% 70%;
+  }
+}
+
+/* ---- Reduced motion: final state, no movement ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .in {
+    animation: none !important;
+  }
+}

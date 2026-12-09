@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Section 02 — "An Ongoing Impact"
+   Editorial split: heading + interactive pillar list (left) · 3D pillar ring
+   (right). The section pins; scroll turns the ring pillar by pillar and the
+   list follows (active row expands with its line + progress bar).
+   ========================================================================== */
+
+.impact {
+  --card-w: clamp(230px, 13vw + 120px, 340px);
+  --card-h: calc(var(--card-w) * 1.3);
+  --r: calc(var(--card-w) * 0.72); /* ring radius */
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  overflow: clip;
+  background:
+    linear-gradient(180deg, var(--c-canvas) 0%, #f1efe9 100%);
+  isolation: isolate;
+}
+
+/* ---- Grid ------------------------------------------------------------------ */
+
+.impact__grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+  padding-top: var(--header-h);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+/* ---- Left: heading + list --------------------------------------------- */
+
+.impact__text {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.impact__title {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(2rem, 1rem + 3vh, 3.5rem);
+  font-weight: var(--fw-bold);
+  color: var(--c-ink);
+}
+
+.impact__title-small {
+  display: block;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.impact__title-big {
+  display: block;
+  font-size: clamp(3.5rem, 2rem + 5.5vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--c-sage);
+  margin-left: -0.04em;
+}
+
+.impact__list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--c-line);
+}
+
+.impact__item {
+  position: relative;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.impact__item-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: clamp(0.85rem, 0.6rem + 0.8vh, 1.25rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+.impact__item-num {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-faint);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.impact__item-label {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  color: var(--c-faint);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.impact__item-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.impact__item-btn:hover .impact__item-label {
+  color: var(--c-text);
+}
+
+/* Expanding line (CSS grid 0fr → 1fr: no JS height measuring) */
+.impact__item-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-slow) var(--ease-out);
+}
+
+.impact__item-body > p {
+  overflow: hidden;
+  padding-left: calc(2.5rem + var(--sp-3));
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-muted);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+/* Progress bar along the row's bottom edge */
+.impact__item-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--c-ink);
+  transform-origin: left;
+  transform: scaleX(var(--fill, 0));
+}
+
+/* Active row */
+.impact__item.is-active .impact__item-num {
+  color: var(--c-sage);
+}
+
+.impact__item.is-active .impact__item-label {
+  color: var(--c-ink);
+}
+
+.impact__item.is-active .impact__item-icon {
+  opacity: 1;
+  transform: none;
+}
+
+.impact__item.is-active .impact__item-body {
+  grid-template-rows: 1fr;
+}
+
+.impact__item.is-active .impact__item-body > p {
+  opacity: 1;
+  transition-delay: 0.12s;
+  padding-bottom: clamp(0.9rem, 0.6rem + 0.8vh, 1.25rem);
+}
+
+/* ---- Right: ring visual ----------------------------------------------- */
+
+.impact__visual {
+  position: relative;
+  height: min(78svh, 720px);
+  pointer-events: none;
+}
+
+.impact__disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92svh, 860px);
+  aspect-ratio: 1;
+  margin-left: calc(min(92svh, 860px) / -2);
+  margin-top: calc(min(92svh, 860px) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 70%),
+    radial-gradient(closest-side, var(--c-sand), rgb(228 224 213 / 0));
+  will-change: transform;
+}
+
+.impact__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+  perspective-origin: 50% 35%;
+}
+
+.impact__ring-wrap,
+.impact__ring,
+.impact__cards {
+  transform-style: preserve-3d;
+}
+
+.impact__ring-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  margin-top: calc(var(--card-h) / -2);
+}
+
+.impact__ring {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.impact__cards {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  padding: 0;
+}
+
+/* ---- Card ------------------------------------------------------------- */
+
+.impact__card {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgb(255 255 255) inset,
+    0 40px 70px -35px rgb(67 57 50 / 0.35),
+    0 10px 24px -12px rgb(67 57 50 / 0.12);
+  transform: rotateY(calc(var(--i) * 90deg)) translateZ(var(--r));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Inner hairline frame = printed-card feel */
+.impact__card-frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1rem, 0.6rem + 0.8vw, 1.5rem);
+  border: 1px solid #ebe7dd;
+  background: linear-gradient(160deg, #fff 0%, #faf9f6 60%, #f4f1ea 100%);
+}
+
+.impact__card-top {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.12em;
+  color: var(--c-faint);
+}
+
+.impact__card-top span:first-child {
+  color: var(--c-sage);
+}
+
+.impact__card-medal {
+  display: grid;
+  place-items: center;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #f3f0e8 45%, var(--c-sand) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    inset 0 -10px 20px rgb(183 164 151 / 0.18),
+    0 18px 36px -18px rgb(140 173 130 / 0.55);
+}
+
+.impact__card-medal img {
+  width: 42%;
+  height: auto;
+}
+
+.impact__card-label {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--c-ink);
+  text-align: center;
+}
+
+/* ---- Footer: chapter counter ------------------------------------------ */
+
+.impact__foot {
+  position: absolute;
+  inset: auto 0 clamp(1.25rem, 4vh, 2.5rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.impact__counter {
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--c-ink);
+}
+
+.impact__counter strong {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+}
+
+.impact__counter span {
+  color: var(--c-faint);
+}
+
+/* ---- Tablet / mobile: stacked --------------------------------------------- */
+
+@media (max-width: 900px) {
+  .impact {
+    --card-w: min(46vw, 210px);
+    min-height: 720px;
+  }
+
+  .impact__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 0;
+    padding-top: calc(var(--header-h) + var(--sp-4));
+    padding-bottom: calc(clamp(1.25rem, 4vh, 2.5rem) + 2.5rem);
+  }
+
+  .impact__text {
+    max-width: none;
+    display: contents; /* let heading and list be placed independently */
+  }
+
+  .impact__title {
+    grid-row: 1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35em;
+    margin-bottom: 0;
+  }
+
+  .impact__title-small {
+    font-size: var(--fs-h4);
+  }
+
+  .impact__title-big {
+    font-size: clamp(2.5rem, 1.5rem + 5vw, 3.5rem);
+  }
+
+  .impact__visual {
+    grid-row: 2;
+    height: 100%;
+    min-height: 300px;
+  }
+
+  /* list becomes a compact detail strip under the ring */
+  .impact__list {
+    grid-row: 3;
+    border-top: 0;
+  }
+
+  .impact__item {
+    border-bottom: 0;
+  }
+
+  .impact__item:not(.is-active) {
+    display: none;
+  }
+
+  .impact__item-btn {
+    padding-block: 0 var(--sp-2);
+  }
+
+  .impact__item-icon {
+    display: none;
+  }
+
+  .impact__item-body > p,
+  .impact__item.is-active .impact__item-body > p {
+    padding-bottom: var(--sp-3);
+    font-size: var(--fs-small);
+  }
+
+  .impact__foot {
+    display: none;
+  }
+}
+
+/* ---- Reduced motion: flat grid, no pin ----------------------------------- */
+
+.impact.is-static {
+  height: auto;
+}
+
+.impact.is-static .impact__grid {
+  height: auto;
+  grid-template-columns: 1fr;
+  padding-block: calc(var(--header-h) + var(--sp-6)) var(--sp-section);
+}
+
+.impact.is-static .impact__item-body {
+  grid-template-rows: 1fr;
+}
+
+.impact.is-static .impact__item-body > p {
+  opacity: 1;
+  padding-bottom: var(--sp-4);
+}
+
+.impact.is-static .impact__item {
+  display: block;
+}
+
+.impact.is-static .impact__visual,
+.impact.is-static .impact__foot {
+  display: none;
+}

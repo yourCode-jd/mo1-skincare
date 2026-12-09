@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Section 05 — "Client Testimonials"
+   Free-scrolling. A cinematic image window opens to full size as it enters;
+   a white quote card overlaps its lower corner on a faster parallax layer
+   and tilts toward the pointer. The quote lights up as you read.
+   ========================================================================== */
+
+.voices {
+  position: relative;
+  padding-block: var(--sp-section) calc(var(--sp-section) * 1.2);
+  background: linear-gradient(180deg, #e9e5dc 0%, var(--c-sand) 100%);
+  overflow: clip;
+}
+
+/* ---- Head ------------------------------------------------------------------ */
+
+.voices__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--sp-6);
+  margin-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.voices__label {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: var(--c-muted);
+}
+
+.voices__label span {
+  color: var(--c-sage-deep);
+}
+
+.voices__title {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--c-ink);
+}
+
+/* light dot on the sand background (Figma uses a light ellipse here) */
+.voices__cta::before {
+  background: rgb(255 255 255 / 0.75);
+}
+
+/* ---- Stage ----------------------------------------------------------------- */
+
+.voices__stage {
+  position: relative;
+}
+
+.voices__window {
+  margin: 0;
+  width: 84%;
+  height: clamp(360px, 62vh, 640px);
+  transform-origin: 30% 50%;
+  will-change: transform;
+}
+
+.voices__mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.voices__mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 55%;
+  will-change: transform;
+}
+
+/* Quote card overlaps the window's lower-right corner */
+.voices__card-wrap {
+  position: absolute;
+  right: 0;
+  bottom: clamp(-6rem, -4vw, -2rem);
+  width: min(46%, 560px);
+  perspective: 1200px;
+  will-change: transform;
+}
+
+.voices__card {
+  margin: 0;
+  padding: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  background: #fff;
+  box-shadow:
+    0 50px 80px -40px rgb(67 57 50 / 0.4),
+    0 12px 30px -18px rgb(67 57 50 / 0.18);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.voices__mark {
+  width: clamp(44px, 3vw + 20px, 64px);
+  height: auto;
+  margin-bottom: var(--sp-5);
+}
+
+.voices__quote {
+  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  line-height: 1.55;
+  color: var(--c-ink);
+}
+
+/* Read reveal: words start as faint taupe, JS scrubs opacity to 1 */
+.voices__quote .word {
+  display: inline;
+  opacity: 0.2;
+}
+
+.voices__by {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+.voices__by-line {
+  width: 32px;
+  height: 1px;
+  background: var(--c-sage);
+}
+
+.voices__by cite {
+  font-style: normal;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  color: var(--c-ink);
+}
+
+/* ---- Mobile ---------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .voices__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .voices__window {
+    width: 100%;
+    height: min(70vw, 420px);
+  }
+
+  .voices__card-wrap {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: -3.5rem var(--sp-4) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voices__quote .word {
+    opacity: 1;
+  }
+}

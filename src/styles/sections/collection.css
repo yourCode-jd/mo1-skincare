@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Section 04 — "Featured Products"
+   Pinned product stage: one product at a time on a pedestal. Scroll swaps
+   products in 3D (current turns away into depth, next swings in), while the
+   giant outlined name, info panel, background tint and rail follow.
+   ========================================================================== */
+
+.collection {
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  overflow: clip;
+  isolation: isolate;
+  background: #f1efe9;
+}
+
+/* ---- Background tints (crossfaded with opacity → compositor only) -------- */
+
+.collection__bgs,
+.collection__giants {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.collection__bg {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.collection__bg--0 { background: radial-gradient(90% 80% at 58% 55%, #f7f8f4 0%, #e9eee5 100%); } /* sage mist */
+.collection__bg--1 { background: radial-gradient(90% 80% at 58% 55%, #faf8f3 0%, #ece6da 100%); } /* sand */
+.collection__bg--2 { background: radial-gradient(90% 80% at 58% 55%, #fbf7f0 0%, #efe4d3 100%); } /* warm gold */
+.collection__bg--3 { background: radial-gradient(90% 80% at 58% 55%, #f7f9f9 0%, #e5ebeb 100%); } /* cool mineral */
+
+/* ---- Giant outlined product name (stacked in one grid cell) -------------- */
+
+.collection__giants {
+  display: grid;
+  place-items: center;
+  padding-top: var(--header-h);
+}
+
+.collection__giant {
+  grid-area: 1 / 1;
+  font-size: clamp(4.5rem, 2rem + 13vw, 17rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(140 173 130 / 0.5);
+  will-change: transform, opacity;
+  /* sits a touch right of centre, behind the stage */
+  transform-origin: center;
+  margin-left: 18vw;
+}
+
+/* ---- Grid ------------------------------------------------------------------ */
+
+.collection__grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 0.5rem + 3vw, 4rem);
+  padding-top: calc(var(--header-h) + var(--sp-4));
+  padding-bottom: clamp(2rem, 6vh, 4rem);
+}
+
+.collection__side {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding-block: var(--sp-5) 0;
+}
+
+.collection__label {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: var(--c-faint);
+}
+
+.collection__label span {
+  color: var(--c-sage);
+}
+
+.collection__title {
+  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 4.25rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--c-ink);
+}
+
+.collection__intro {
+  margin-top: var(--sp-4);
+  max-width: 30ch;
+  color: var(--c-muted);
+}
+
+/* Info panels stacked in one cell; height = tallest panel */
+.collection__infos {
+  display: grid;
+}
+
+.collection__info {
+  grid-area: 1 / 1;
+  will-change: transform, opacity;
+}
+
+.collection__info-num {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: var(--c-sage);
+}
+
+.collection__info-num span {
+  color: var(--c-faint);
+}
+
+.collection__info-name {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem);
+  font-weight: var(--fw-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+}
+
+.collection__info-desc {
+  margin-top: var(--sp-2);
+  max-width: 26ch;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  color: var(--c-text);
+}
+
+.collection__info-desc::first-letter {
+  text-transform: uppercase;
+}
+
+.collection__info-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+
+/* Figma volume pill */
+.collection__pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--c-taupe);
+  color: #fff;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+}
+
+.collection__price {
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+.collection__price strong {
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  font-weight: var(--fw-semibold);
+  color: var(--c-sage);
+  margin-right: 0.15em;
+}
+
+/* ---- Stage ----------------------------------------------------------------- */
+
+.collection__stage {
+  position: relative;
+  height: min(70svh, 640px);
+  perspective: 1300px;
+  perspective-origin: 50% 40%;
+}
+
+/* Pedestal: soft lit disc the products stand on */
+.collection__pedestal {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(70%, 420px);
+  aspect-ratio: 4 / 1;
+  margin-left: calc(min(70%, 420px) / -2); /* margins, not translate: GSAP-safe */
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.55) 60%, rgb(255 255 255 / 0) 100%);
+  box-shadow: 0 30px 50px -28px rgb(67 57 50 / 0.35);
+}
+
+.collection__pedestal::before {
+  /* hairline ring on the pedestal top */
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  border: 1px solid rgb(183 164 151 / 0.45);
+}
+
+.collection__items {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.collection__item {
+  position: absolute;
+  inset: 0 0 6% 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  will-change: transform, opacity;
+}
+
+.collection__rise {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.collection__float {
+  height: calc(var(--h) * 100%);
+  animation: col-float 5s ease-in-out var(--fd, 0s) infinite alternate;
+  animation-play-state: paused;
+}
+
+.collection.is-live .collection__float {
+  animation-play-state: running;
+}
+
+@keyframes col-float {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -14px, 0); }
+}
+
+.collection__float img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  /* no runtime filter: the cut-outs carry their own reflection, the pedestal
+     provides the contact shadow */
+}
+
+/* ---- Rail ------------------------------------------------------------------ */
+
+.collection__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  list-style: none;
+  padding: 0;
+}
+
+.collection__thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+}
+
+.collection__thumb-img {
+  position: relative;
+  display: block;
+  width: clamp(52px, 3vw + 28px, 68px);
+  height: calc(clamp(52px, 3vw + 28px, 68px) * 4 / 3);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.7);
+  border: 1px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.collection__thumb-img img {
+  /* fixed box: tall cut-outs (Purifica) can't stretch the thumb */
+  position: absolute;
+  inset: 11% 12%;
+  width: 76%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.collection__thumb-num {
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  color: var(--c-faint);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.collection__thumb:hover .collection__thumb-img {
+  background: #fff;
+}
+
+.collection__thumb.is-active .collection__thumb-img {
+  background: #fff;
+  border-color: var(--c-sage);
+  box-shadow: 0 14px 28px -16px rgb(67 57 50 / 0.4);
+  transform: translateX(-4px);
+}
+
+.collection__thumb.is-active .collection__thumb-num {
+  color: var(--c-ink);
+}
+
+/* ---- Mobile ---------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .collection__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    gap: var(--sp-4);
+  }
+
+  .collection__side {
+    display: contents;
+  }
+
+  .collection__head {
+    grid-row: 1;
+  }
+
+  .collection__title {
+    font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem);
+  }
+
+  .collection__title .line-mask {
+    display: inline-block;
+  }
+
+  .collection__intro,
+  .collection__cta {
+    display: none;
+  }
+
+  .collection__stage {
+    grid-row: 2;
+    height: 100%;
+    min-height: 260px;
+  }
+
+  .collection__infos {
+    grid-row: 3;
+  }
+
+  .collection__info-desc {
+    font-size: var(--fs-body);
+  }
+
+  .collection__info-meta {
+    margin-top: var(--sp-3);
+  }
+
+  .collection__rail {
+    grid-row: 4;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .collection__thumb.is-active .collection__thumb-img {
+    transform: translateY(-4px);
+  }
+
+  .collection__giant {
+    margin-left: 0;
+    align-self: start;
+    margin-top: 26svh;
+  }
+}
+
+/* ---- Reduced motion: simple product list --------------------------------- */
+
+.collection.is-static {
+  height: auto;
+}
+
+.collection.is-static .collection__grid {
+  grid-template-columns: 1fr;
+  padding-block: calc(var(--header-h) + var(--sp-6)) var(--sp-section);
+}
+
+.collection.is-static .collection__infos {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-6);
+}
+
+.collection.is-static .collection__info {
+  grid-area: auto;
+}
+
+.collection.is-static .collection__stage,
+.collection.is-static .collection__rail,
+.collection.is-static .collection__giants {
+  display: none;
+}
