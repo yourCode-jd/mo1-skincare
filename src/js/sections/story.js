@@ -35,10 +35,7 @@ export function initStory() {
   mm.add({ reduce: MQ.reduce, desktop: MQ.desktop, mobile: MQ.mobile }, (ctx) => {
     const { reduce, desktop } = ctx.conditions;
 
-    if (reduce) {
-      gsap.set(words, { opacity: 1 });
-      return;
-    }
+    if (reduce) return; // CSS keeps the words ink
 
     const k = desktop ? 1 : 0.6; // parallax amplitude
     const vh = (f) => () => window.innerHeight * f * k;
@@ -87,7 +84,7 @@ export function initStory() {
 
     /* ---------- Lead paragraph lights up as you read ---------- */
     gsap.to(words, {
-      opacity: 1,
+      color: getComputedStyle(lead).color,
       ease: "none",
       stagger: 0.1,
       scrollTrigger: { trigger: lead, start: "top 80%", end: "bottom 50%", scrub: true },

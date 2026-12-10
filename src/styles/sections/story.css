@@ -179,10 +179,11 @@
   color: var(--c-ink);
 }
 
-/* Word-by-word read reveal (JS sets --o per word via opacity) */
-.story__lead .word {
+/* Word-by-word read reveal: unread words are sage-ink (5:1 on this ground, so
+   always legible — AA), JS turns them ink as you read. */
+.js .story__lead .word {
   display: inline;
-  opacity: 0.16;
+  color: var(--c-sage-ink);
 }
 
 .story__text {
@@ -224,7 +225,7 @@
 /* ---- Reduced motion -------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .story__lead .word {
-    opacity: 1;
+  .js .story__lead .word {
+    color: inherit;
   }
 }

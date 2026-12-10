@@ -72,7 +72,7 @@ export function initGlow({ bottle } = {}) {
     const full = () => clip(0, 0, 0, 0, 0, 0);
 
     gsap.set(arch, { clipPath: closed() });
-    gsap.set(words, { opacity: 0.22 });
+    gsap.set(words, { opacity: 0.5 }); // dim, but still readable over the shade
 
     // header turns white while the portrait is behind it
     const html = document.documentElement;

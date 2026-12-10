@@ -48,7 +48,7 @@
 }
 
 .footer__news-title .line-mask:last-child {
-  color: var(--c-taupe);
+  color: var(--c-taupe-ink);
 }
 
 .footer__form {

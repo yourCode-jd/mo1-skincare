@@ -16,30 +16,36 @@ The layout and motion are new and do not copy the Figma composition. A reference
 ## Structure
 
 ```
-index.html                  page shell (header + sections, semantic HTML)
-vite.config.js
-public/assets/              all Figma exports, grouped by where they're used
-  brand/   logo.svg
-  icons/   search, profile, cart, arrows, chevrons, user, clock, btn-dot
-  hero/    product-cluster.png, mint/olives/aloe.png (alpha cut-outs), halo.svg
-  products/ purifica, nutriente, luce-dorata, vita-fresca (.png cut-outs)
-  story/   model.jpg, dropper-bottles.png, detail.png
-  impact/  eco-friendly, organic, vegan, cruelty-free (.svg)
-  testimonials/ spa.png, quote.svg
-  blog/    inner-glow.jpg, dark-circles.png, healthier-skin.png
+index.html                  main page (header + sections, semantic HTML)
+vita-fresca/index.html      page 2: the Vita Fresca 3D story
+vite.config.js              multi-page build (main + vitaFresca)
+public/                     served as-is — only files the pages reference
+  robots.txt
+  assets/
+    brand/   logo.svg
+    icons/   search, profile, cart, user, clock, arrow-right(-dark)
+    hero/    product-cluster, mint/olives/aloe (+ -soft) .webp, half-width
+             variants (e.g. mint-240.webp) for srcset, halo.svg
+    products/ purifica, nutriente, luce-dorata, vita-fresca (.webp)
+    story/   model(-480/-720/-1440/-1920).webp, dropper-bottles(-360), detail
+    impact/  eco-friendly, organic, vegan, cruelty-free (.svg)
+    testimonials/ spa.webp, quote.svg
+    blog/    inner-glow, dark-circles, healthier-skin (.webp + -560)
+design-src/                 NOT deployed: original PNG/JPG exports and unused
+                            Figma assets, kept as masters for re-exporting
 src/
-  main.js                   boot: Lenis → header → sections
+  main.js                   main page boot: Lenis → anchors → loader → sections
   styles/
     tokens.css              design tokens (colour, type scale, space, motion, z)
     base.css                reset, utilities, line-mask, reduced-motion
-    components/button.css   brand "dot" CTA
+    components/             button (dot CTA), button-solid, new-page (badge)
     sections/*.css          one file per section
   js/
     core/motion.js          GSAP + ScrollTrigger registration, media queries
-    core/smooth-scroll.js   Lenis driven by the GSAP ticker
+    core/smooth-scroll.js   Lenis on the GSAP ticker + in-page anchor handling
     core/split.js           accessible word splitter
-    data/content.js         every piece of Figma copy/product data, verbatim
     sections/*.js           one module per section (initX())
+  ritual/                   page 2 (see "Page 2" below)
 ```
 
 ## Design tokens (from Figma)
@@ -138,3 +144,53 @@ Before the pass, desktop scored 51 and mobile scored 35. What changed:
   - Title and meta description, Open Graph and Twitter tags, and `robots`.
   - `Product` JSON-LD with name, brand, 50 ml, and a $48 USD offer.
   - **Still to add before launch:** `<link rel="canonical">`, `og:url` and `og:image`. They need the production domain. The main page doesn't have them either.
+
+## Final audit (both pages)
+
+Retested on the production build (`npm run build && npm run preview`).
+
+| Page | Perf (desktop / mobile) | A11y | Best practices | SEO |
+|---|---|---|---|---|
+| `/` | 100 / 94 | 100 | 100 | 100 |
+| `/vita-fresca/` | 100 / 99 | 100 | 100 | 100 |
+
+What else was checked:
+
+- **axe-core:** 0 violations on both pages at 390 px and 1440 px.
+- **Runtime sweep:** both pages, plus page 2 with the 3D scene forced on, at 390, 768, 1024, 1440 and 1920 px. No console errors, no failed requests, no horizontal overflow.
+- **Functional tests, all passing:**
+  - nav anchors and the mobile menu, including closing it with Escape
+  - impact and collection controls
+  - newsletter validation (empty, invalid, valid)
+  - back to top
+  - skip link
+  - the badge: it tucks away at the footer and its dismissal lasts for the session
+  - deep links from page 2 (`/#products`, `/#blog`), including with reduced motion on
+
+### What changed
+
+- **Deep links.** `/#hash` now works on the main page. The loader resets scroll so the intro plays, which used to drop the hash, so it now jumps to the target while the screen is still covered (`runLoader({ startAt })`).
+- **Anchors.** One handler in `core/smooth-scroll.js` (`initAnchors`) handles in-page anchors on the main page. Placeholder `href="#"` links no longer jump to the top. Header and footer links now point at their sections.
+- **Reduced motion.** The global rule now also zeroes `transition-delay`, so layouts settle at once.
+- **Contrast (AA).**
+  - Ink text on sage surfaces: promo bar, solid buttons, the journal cursor and `::selection`. The hover fill is `--c-sage-ink` with white text.
+  - Bark text on the taupe volume pill.
+  - `--c-taupe-ink` for "and stay updated."
+  - The story paragraph's read reveal animates colour (sage-ink → ink) instead of opacity, so it is legible at every scroll position.
+- **Images.**
+  - Half-width hero variants (e.g. `mint-240.webp`) served through `srcset`.
+  - Page 2's portrait `sizes` now accounts for `object-fit: cover` on tall screens.
+- **Cleanup.**
+  - Removed the dead `src/js/data/content.js` and an unused CSS rule and token.
+  - Moved 21 MB of unreferenced masters from `public/` to `design-src/`. `dist/` went from 23 MB to 2.1 MB.
+- **Page 2.**
+  - The fallback poster now sits inside `<main>`.
+  - The finale bar no longer wraps its buttons at about 1024 px.
+- **Metadata.** `twitter:card` is now `summary` until an image exists.
+
+### Needs client input before launch
+
+- **Destination URLs.** 18 placeholder links point to pages that don't exist yet: FAQ, legal pages, socials, account, cart, search, blog posts, and the "Read More" / "View All …" pages.
+- **Production domain.** It's needed for `<link rel="canonical">`, `og:url`, `og:image` and a sitemap in `robots.txt`.
+- **Newsletter backend.** The form validates input and confirms on the page, but it isn't connected to an email service.
+- **Copy.** "Copyright 2023 MOI" and the "MOI" spelling come verbatim from Figma.

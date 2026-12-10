@@ -11,7 +11,7 @@
     <meta property="og:site_name" content="MO1" />
     <meta property="og:title" content="Vita Fresca — One Drop | MO1" />
     <meta property="og:description" content="One drop of performance-driven, nutritional skincare for your healthiest glow." />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/assets/brand/logo.svg" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Product","name":"Vita Fresca","brand":{"@type":"Brand","name":"MO1"},
@@ -38,9 +38,10 @@
 
     <!-- The product: one WebGL bottle above the page, through every section -->
     <canvas class="r-gl" data-gl aria-hidden="true"></canvas>
-    <img class="r-poster" src="/assets/products/vita-fresca.webp" width="132" height="567" alt="MO1 Vita Fresca dropper bottle" />
 
     <main id="ritual-main">
+      <!-- no-WebGL / reduced-motion stand-in for the 3D bottle (also the LCP image there) -->
+      <img class="r-poster" src="/assets/products/vita-fresca.webp" width="132" height="567" alt="MO1 Vita Fresca dropper bottle" />
       <!-- ================= 01 · Hero: One drop ================= -->
       <section class="r-hero" aria-labelledby="r-hero-title" data-r-hero>
         <div class="r-hero__ring" data-r-out="ring" aria-hidden="true">
@@ -152,7 +153,7 @@
           <img
             src="/assets/story/model-1920.webp"
             srcset="/assets/story/model-720.webp 720w, /assets/story/model.webp 1000w, /assets/story/model-1440.webp 1440w, /assets/story/model-1920.webp 1920w"
-            sizes="100vw"
+            sizes="(max-aspect-ratio: 1920/2717) 71vh, 100vw"
             width="1920"
             height="2717"
             alt="Woman with soft, glowing skin"

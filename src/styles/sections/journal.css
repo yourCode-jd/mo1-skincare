@@ -162,7 +162,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--c-sage);
-  color: #fff;
+  color: var(--c-ink);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.04em;

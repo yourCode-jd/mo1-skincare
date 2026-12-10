@@ -18,7 +18,7 @@
   display: grid;
   place-items: center;
   background: var(--c-sage);
-  color: #fff;
+  color: var(--c-ink); /* white on sage is 2.5:1; ink is 6.4:1 */
   font-size: var(--fs-micro);
   font-weight: var(--fw-semibold);
   letter-spacing: 0.02em;

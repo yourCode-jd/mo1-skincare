@@ -413,6 +413,7 @@
 
 .impact.is-static .impact__item-body {
   grid-template-rows: 1fr;
+  transition: none; /* final layout at once, so anchors measure it correctly */
 }
 
 .impact.is-static .impact__item-body > p {

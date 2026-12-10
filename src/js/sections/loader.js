@@ -12,8 +12,11 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "../core/motion.js";
  *
  * Returns a promise that resolves while the curtain is opening, so the hero
  * intro overlaps the reveal.
+ *
+ * `startAt()` may return an element (e.g. a URL #hash target): once layout is
+ * measured, the page jumps there while still covered, so the curtain opens on it.
  */
-export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
+export function runLoader({ lenis, ready = Promise.resolve(), startAt } = {}) {
   const root = document.querySelector("[data-loader]");
   if (!root) return Promise.resolve();
 
@@ -29,7 +32,17 @@ export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
   html.classList.add("is-loading", "is-veiled");
   window.scrollTo(0, 0);
   lenis?.stop();
-  const unlockScroll = lockScroll();
+  const scrollLock = lockScroll();
+
+  // after layout is measured: jump (still covered) to the deep-link target
+  const jumpToStart = () => {
+    const target = startAt?.();
+    if (!target) return;
+    const y = Math.round((target.closest(".pin-spacer") || target).getBoundingClientRect().top + window.scrollY);
+    scrollLock.holdAt(y);
+    lenis?.scrollTo(y, { immediate: true, force: true });
+    ScrollTrigger.update();
+  };
 
   const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,6 +91,7 @@ export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
       () =>
         new Promise((resolve) => {
           ScrollTrigger.refresh();
+          jumpToStart();
           gsap.to(root, { opacity: 0, duration: 0.4, onStart: resolve, onComplete: finish });
         })
     );
@@ -115,6 +129,7 @@ export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
       // before anything moves.
       html.classList.remove("is-veiled");
       ScrollTrigger.refresh();
+      jumpToStart();
       return nextFrame().then(() => wait(120));
     })
     .then(
@@ -140,7 +155,7 @@ export function runLoader({ lenis, ready = Promise.resolve() } = {}) {
     performance.mark("mo1:loader-done");
     root.remove();
     html.classList.remove("is-loading", "is-veiled");
-    unlockScroll();
+    scrollLock.release();
     lenis?.start();
   }
 }
@@ -153,7 +168,8 @@ function lockScroll() {
   const keys = new Set([" ", "PageUp", "PageDown", "End", "Home", "ArrowUp", "ArrowDown"]);
   const block = (e) => e.preventDefault();
   const onKey = (e) => keys.has(e.key) && e.preventDefault();
-  const pin = () => window.scrollY !== 0 && window.scrollTo(0, 0);
+  let hold = 0; // the only scroll position allowed while locked
+  const pin = () => window.scrollY !== hold && window.scrollTo(0, hold);
   const opts = { passive: false };
 
   window.addEventListener("wheel", block, opts);
@@ -161,10 +177,16 @@ function lockScroll() {
   window.addEventListener("keydown", onKey);
   window.addEventListener("scroll", pin);
 
-  return () => {
-    window.removeEventListener("wheel", block, opts);
-    window.removeEventListener("touchmove", block, opts);
-    window.removeEventListener("keydown", onKey);
-    window.removeEventListener("scroll", pin);
+  return {
+    holdAt(y) {
+      hold = y;
+      window.scrollTo(0, y);
+    },
+    release() {
+      window.removeEventListener("wheel", block, opts);
+      window.removeEventListener("touchmove", block, opts);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", pin);
+    },
   };
 }

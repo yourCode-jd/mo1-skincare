@@ -115,20 +115,9 @@ function initForm(form, status) {
   });
 }
 
-/* In-page links and "Back to top" go through Lenis for a smooth glide. */
+/* "Back to top" glides through Lenis; other in-page links use initAnchors(). */
 function initLinks(root, lenis) {
-  const go = (target) => (lenis ? lenis.scrollTo(target, { duration: 1.6 }) : window.scrollTo({ top: 0 }));
-
-  root.querySelector("[data-f-top]")?.addEventListener("click", () => go(0));
-
-  root.querySelectorAll('a[href^="#"]').forEach((a) => {
-    const id = a.getAttribute("href");
-    if (id.length < 2) return;
-    a.addEventListener("click", (e) => {
-      const el = document.querySelector(id);
-      if (!el) return;
-      e.preventDefault();
-      go(el);
-    });
-  });
+  root.querySelector("[data-f-top]")?.addEventListener("click", () =>
+    lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0 }),
+  );
 }

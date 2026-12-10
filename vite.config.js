@@ -7,6 +7,8 @@ export default defineConfig({
     target: "es2020",
     cssMinify: true,
     assetsInlineLimit: 2048,
+    // three.js (scene chunk, ~125 KB gz) is lazy-loaded on GPU devices only
+    chunkSizeWarningLimit: 560,
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, "index.html"),

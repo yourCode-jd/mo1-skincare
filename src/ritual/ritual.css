@@ -10,7 +10,6 @@
 .ritual {
   --r-stone: #eeebe5;  /* hero ground — warm, quiet */
   --r-mist: #e3e9db;   /* section 02 — the ripple's sage (light enough for AA text) */
-  --r-oil: #d6a64f;    /* the drop */
   background: var(--r-stone);
   color: var(--c-ink);
 }
@@ -317,10 +316,6 @@
   letter-spacing: -0.04em;
 }
 
-.r-next__note {
-  font-size: var(--fs-small);
-  color: var(--c-muted);
-}
 
 /* hidden from first paint; the hero timeline reveals them (GSAP inline styles win) */
 .js .r-next { visibility: hidden; }
@@ -911,7 +906,8 @@
   right: var(--gutter);
   bottom: clamp(3rem, 2rem + 2.5vw, 4.5rem);
   display: grid;
-  grid-template-columns: 1fr minmax(0, 22rem) 1fr;
+  /* side columns never squeeze their content (buttons wrapped at ~1024px) */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 22rem) minmax(max-content, 1fr);
   align-items: end;
   gap: 2rem;
 }
@@ -949,6 +945,7 @@
   justify-content: flex-end;
   align-items: center;
   gap: 1.5rem;
+  white-space: nowrap;
 }
 
 .r-btn {
@@ -960,9 +957,10 @@
   overflow: hidden;
   isolation: isolate;
   background: var(--c-sage);
-  color: #fff;
+  color: var(--c-ink); /* AA: ink on sage 6.4:1 */
   font-size: var(--fs-body);
   font-weight: var(--fw-semibold);
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .r-btn::before {
@@ -970,11 +968,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--c-sage-deep);
+  background: var(--c-sage-ink);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform var(--dur-base) var(--ease-out);
 }
+
+.r-btn:hover,
+.r-btn:focus-visible { color: #fff; }
 
 .r-btn:hover::before,
 .r-btn:focus-visible::before { transform: scaleX(1); transform-origin: left; }

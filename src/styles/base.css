@@ -83,7 +83,7 @@ ul[role="list"] {
 
 ::selection {
   background: var(--c-sage);
-  color: #fff;
+  color: var(--c-ink);
 }
 
 /* ---- Utilities ----------------------------------------------------------- */
@@ -139,5 +139,6 @@ ul[role="list"] {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

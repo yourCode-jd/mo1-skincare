@@ -21,3 +21,24 @@ export function initSmoothScroll() {
 
   return lenis;
 }
+
+/**
+ * In-page links: "#id" glides to its section (through Lenis when active);
+ * a bare "#" is a placeholder for a page that doesn't exist yet, and must
+ * not throw the reader back to the top. Skip links keep native behaviour
+ * so focus moves with them.
+ */
+export function initAnchors(lenis) {
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || a.classList.contains("skip-link")) return;
+    const id = a.getAttribute("href");
+    if (id === "#") return e.preventDefault();
+    const el = document.getElementById(id.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { duration: 1.6 });
+    else el.scrollIntoView();
+  });
+}
