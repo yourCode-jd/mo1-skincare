@@ -8,6 +8,7 @@
 
 @import "./components/button.css";
 @import "./components/button-solid.css";
+@import "./components/new-page.css";
 
 @import "./sections/loader.css";
 @import "./sections/header.css";

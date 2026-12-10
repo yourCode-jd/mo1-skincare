@@ -97,6 +97,8 @@ The page also handles these cases:
 
 ## Page 2: Vita Fresca, "One drop" (`/vita-fresca/`)
 
+The main page links here through a floating "New · Vita Fresca in 3D" badge (bottom right). Its markup sits just before `<main>` in `index.html`, styles in `src/styles/components/new-page.css`, and logic in `src/js/sections/new-page.js`. The badge appears once the loader finishes, and if dismissed it stays hidden for the browser session.
+
 A standalone 3D product story. It's a separate entry in `vite.config.js` and shares only the tokens, base styles, fonts and core modules with the main page. The main page's files are untouched.
 
 | # | Section | Status |

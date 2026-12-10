@@ -10,6 +10,7 @@ import { initCollection } from "./js/sections/collection.js";
 import { initVoices } from "./js/sections/voices.js";
 import { initJournal } from "./js/sections/journal.js";
 import { initFooter } from "./js/sections/footer.js";
+import { initNewPageBadge } from "./js/sections/new-page.js";
 
 // Restore at top so the hero intro always plays from its first frame.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -40,3 +41,4 @@ const loaderDone = runLoader({ lenis, ready: sectionsReady });
 // Above the fold: set up now (pins are created in page order — hero first).
 initHeader({ lenis });
 initHero({ loaderDone });
+initNewPageBadge();

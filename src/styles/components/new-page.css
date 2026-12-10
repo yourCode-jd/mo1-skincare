@@ -1,0 +1,127 @@
+/* "New experience" badge: floats over the page, links to /vita-fresca/ */
+.np-badge {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: calc(var(--z-header) - 1);
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -12px rgb(34 34 34 / 0.45);
+  font-family: var(--ff-sans);
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+/* wait for the loader, then rise in */
+html.is-loading .np-badge { opacity: 0; transform: translateY(1.5rem); pointer-events: none; }
+.np-badge[hidden] { display: none; }
+
+.np-badge__link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.45rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: inherit;
+}
+
+.np-badge__thumb {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #eeebe5;
+  overflow: hidden;
+}
+.np-badge__thumb img { width: auto; max-width: none; height: 2.5rem; object-fit: contain; transform: translateY(4%); transition: transform 0.6s var(--ease-out); }
+
+/* sage ring that keeps breathing so the badge reads as "new" */
+.np-badge__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--c-sage);
+  animation: np-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+.np-badge__text { display: grid; gap: 0.15rem; line-height: 1.15; }
+.np-badge__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-sage);
+}
+.np-badge__kicker::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--c-sage);
+  animation: np-dot 1.6s ease-in-out infinite;
+}
+.np-badge__title { font-size: 0.9375rem; font-weight: 500; }
+
+.np-badge__go {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--c-sage);
+  color: var(--c-ink);
+  transition: transform 0.5s var(--ease-out), background-color 0.3s;
+}
+
+.np-badge__close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.35rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(255 255 255 / 0.6);
+  cursor: pointer;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+@media (hover: hover) {
+  .np-badge__link:hover .np-badge__go { transform: translateX(3px) rotate(-45deg); background: #fff; }
+  .np-badge__link:hover .np-badge__thumb img { transform: translateY(0) scale(1.08); }
+  .np-badge__close:hover { color: #fff; background: rgb(255 255 255 / 0.1); }
+}
+
+.np-badge__link:focus-visible,
+.np-badge__close:focus-visible { outline: 2px solid var(--c-sage); outline-offset: 3px; }
+
+@keyframes np-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0; }
+}
+@keyframes np-dot { 50% { opacity: 0.35; } }
+
+/* phones: compact, the title carries the message */
+@media (max-width: 600px) {
+  .np-badge__link { gap: 0.6rem; padding-right: 0.3rem; }
+  .np-badge__thumb { width: 2.5rem; height: 2.5rem; }
+  .np-badge__thumb img { height: 2.1rem; }
+  .np-badge__title { font-size: 0.8125rem; }
+  .np-badge__go { width: 2rem; height: 2rem; margin-left: 0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-badge, .np-badge * { animation: none !important; transition: none !important; }
+}
